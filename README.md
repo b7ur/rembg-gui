@@ -5,95 +5,127 @@
 <div align="center">
   <p align="center">
     <b>🔀 Forked from <a href="https://github.com/danielgatis/rembg">danielgatis/rembg</a></b><br>
-    This GUI version adds a graphical interface and Windows installers on top of the original project.
+    This GUI version adds a graphical interface and Windows portable executable on top of the original project.
   </p>
-  <p align="center">Rembg is a tool to remove image backgrounds. It can be used as a CLI, Python library, HTTP server, or Docker container.</p>
+  <p align="center">A tool to remove image backgrounds with an easy-to-use GUI for Windows users.</p>
   <div style="display: flex; flex-direction: row; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 8px;">
     <a href="https://img.shields.io/badge/License-MIT-blue.svg"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License" /></a>
-    <a href="https://huggingface.co/spaces/KenjieDec/RemBG"><img src="https://img.shields.io/badge/🤗%20Hugging%20Face-Spaces-blue" alt="Hugging Face Spaces" /></a>
-    <a href="https://bgremoval.streamlit.app/"><img src="https://img.shields.io/badge/🎈%20Streamlit%20Community-Cloud-blue" alt="Streamlit App" /></a>
-    <a href="https://colab.research.google.com/github/danielgatis/rembg/blob/main/rembg.ipynb"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open in Colab" /></a>
-    <a href="https://repomapr.com/danielgatis/rembg"><img src="https://img.shields.io/badge/RepoMapr-View_Interactive_Diagram-blue?style=flat&logo=github" alt="RepoMapr" /></a>
+    <a href="https://github.com/b7ur/rembg-gui/releases"><img src="https://img.shields.io/badge/Download-Windows%20EXE-blue" alt="Download" /></a>
   </div>
 </div>
 
-<br/>
+---
 
-<p align="center">
-    <a href="https://trendshift.io/repositories/2846" target="_blank">
-        <img src="https://trendshift.io/api/badge/repositories/2846" alt="danielgatis%2Frembg | Trendshift" style="width: 250px; height: 55px;" width="250" height="55"/>
-    </a>
-</p>
+## 📥 Download for Windows
 
-## Sponsors
+### Quick Start (No Installation Required)
 
-<table>
- <tr>
-    <td align="center" vertical-align="center">
-      <a href="https://photoroom.com/api/remove-background?utm_source=rembg&utm_medium=github_webpage&utm_campaign=sponsor" >
-        <img src="https://font-cdn.photoroom.com/media/api-logo.png" width="120px;" alt="Unsplash" />
-      </a>
-    </td>
-    <td align="center" vertical-align="center">
-      <b>PhotoRoom Remove Background API</b>
-      <br />
-      <a href="https://photoroom.com/api/remove-background?utm_source=rembg&utm_medium=github_webpage&utm_campaign=sponsor">https://photoroom.com/api</a>
-      <br />
-      <p width="200px">
-        Fast and accurate background remover API<br/>
-      </p>
-    </td>
-  </tr>
-</table>
+1. **Download** the latest release from [GitHub Releases](https://github.com/b7ur/rembg-gui/releases)
+2. **Extract** the zip file to any folder
+3. **Run** `rembg-gui.exe` and start removing backgrounds!
 
-**If this project has helped you, please consider making a [donation](https://www.buymeacoffee.com/danielgatis).**
+📦 **[Download Latest Release](https://github.com/b7ur/rembg-gui/releases/latest)**
 
-## Requirements
+---
+
+## 🚀 About This Fork
+
+This project is a **GUI wrapper** for the excellent [rembg](https://github.com/danielgatis/rembg) by [Daniel Gatis](https://github.com/danielgatis).
+
+### What's Different?
+
+| Feature | Original rembg | This Fork |
+|---------|---------------|-----------|
+| Interface | Command Line | **Graphical UI** |
+| Windows Support | Python install | **Portable EXE** |
+| GPU Auto-detect | Manual config | **Automatic** |
+| Ease of Use | Technical | **Drag & Drop** |
+
+### Original Project
+
+- **Author**: [Daniel Gatis](https://github.com/danielgatis)
+- **Repository**: [danielgatis/rembg](https://github.com/danielgatis/rembg)
+- **License**: MIT License
+
+---
+
+## 🖥️ GUI Usage Guide
+
+### Running the GUI
+
+```powershell
+# Auto-detect GPU (recommended)
+python gui.py
+
+# Force CPU mode
+python gui.py --cpu
+
+# Force GPU mode (fails if GPU unavailable)
+python gui.py --gpu
+```
+
+### Features
+
+- **Drag & Drop** - Simply drop images into the window
+- **Auto GPU Detection** - Automatically uses GPU if available
+- **Multiple Models** - Choose from 15+ AI models for different use cases
+- **Batch Processing** - Process multiple images at once
+- **Preview** - See results before saving
+
+### Available Models
+
+The GUI supports all rembg models:
+
+- `u2net` - General purpose (default)
+- `u2netp` - Lightweight version
+- `u2net_human_seg` - Human segmentation
+- `u2net_cloth_seg` - Clothing segmentation
+- `silueta` - Smaller model (43MB)
+- `isnet-general-use` - General use
+- `isnet-anime` - Anime/cartoon images
+- `birefnet-general` - High quality general
+- `birefnet-portrait` - Portrait photos
+- `bria-rmbg` - State-of-the-art model
+
+---
+
+## 🛠️ For Developers
+
+### Requirements
 
 ```text
 python: >=3.11, <3.14
 ```
 
-## Installation
+### Installation
 
 Choose **one** of the following backends based on your hardware:
 
-### CPU support
+#### CPU support
 
 ```bash
 pip install "rembg[cpu]" # for library
 pip install "rembg[cpu,cli]" # for library + cli
 ```
 
-### GPU support (NVIDIA/CUDA)
-
-First, check if your system supports `onnxruntime-gpu` by visiting [onnxruntime.ai](https://onnxruntime.ai/getting-started) and reviewing the installation matrix.
-
-<p style="display: flex;align-items: center;justify-content: center;">
-  <img alt="onnxruntime-installation-matrix" src="./onnxruntime-installation-matrix.png" width="400" />
-</p>
-
-If your system is compatible, run:
+#### GPU support (NVIDIA/CUDA)
 
 ```bash
 pip install "rembg[gpu]" # for library
 pip install "rembg[gpu,cli]" # for library + cli
 ```
 
-> **Note:** NVIDIA GPUs may require `onnxruntime-gpu`, CUDA, and `cudnn-devel`. See [#668](https://github.com/danielgatis/rembg/issues/668#issuecomment-2689830314) for details. If `rembg[gpu]` doesn't work and you can't install CUDA or `cudnn-devel`, use `rembg[cpu]` with `onnxruntime` instead.
+> **Note:** NVIDIA GPUs may require `onnxruntime-gpu`, CUDA, and `cudnn-devel`. See [#668](https://github.com/danielgatis/rembg/issues/668#issuecomment-2689830314) for details.
 
-### GPU support (AMD/ROCm)
+---
 
-ROCm support requires the `onnxruntime-rocm` package. Install it by following [AMD's documentation](https://rocm.docs.amd.com/projects/radeon/en/latest/docs/install/native_linux/install-onnx.html).
+## 📖 Original CLI Usage
 
-Once `onnxruntime-rocm` is installed and working, install rembg with ROCm support:
+For complete documentation of the original command-line tools, visit the [original repository](https://github.com/danielgatis/rembg).
 
-```bash
-pip install "rembg[rocm]" # for library
-pip install "rembg[rocm,cli]" # for library + cli
-```
+Quick examples:
 
-## Usage as a CLI
+### rembg `i` - Single file
 
 After installation, you can use rembg by typing `rembg` in your terminal.
 
@@ -395,3 +427,23 @@ If you find this project useful, consider buying me a coffee (or a beer):
 Copyright (c) 2020-present [Daniel Gatis](https://github.com/danielgatis)
 
 Licensed under the [MIT License](./LICENSE.txt).
+
+---
+
+## 🙏 Acknowledgments
+
+This GUI version is built on top of the excellent work by [Daniel Gatis](https://github.com/danielgatis) and the [rembg](https://github.com/danielgatis/rembg) project. All credit for the background removal algorithms goes to the original authors and the various model creators.
+
+## 🔗 Related Projects
+
+- 🌐 [PlayWithWorld](https://www.playwithworld.org) - Explore more tools and resources
+- 🔍 [SEO Playground](https://seo.playwithworld.org) - Free SEO analysis tools
+
+---
+
+**Made with ❤️ by [b7ur](https://github.com/b7ur)**
+
+If you find this GUI version helpful, please consider:
+- ⭐ Starring this repository
+- ⭐ Starring the [original rembg project](https://github.com/danielgatis/rembg)
+- 🎁 [Buying the original author a coffee](https://www.buymeacoffee.com/danielgatis)
