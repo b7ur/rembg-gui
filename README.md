@@ -3,6 +3,10 @@
 </p>
 
 <div align="center">
+  <p align="center">
+    <b>🔀 Forked from <a href="https://github.com/danielgatis/rembg">danielgatis/rembg</a></b><br>
+    This GUI version adds a graphical interface and Windows installers on top of the original project.
+  </p>
   <p align="center">Rembg is a tool to remove image backgrounds. It can be used as a CLI, Python library, HTTP server, or Docker container.</p>
   <div style="display: flex; flex-direction: row; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 8px;">
     <a href="https://img.shields.io/badge/License-MIT-blue.svg"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License" /></a>
