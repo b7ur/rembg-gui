@@ -447,3 +447,10 @@ If you find this GUI version helpful, please consider:
 - ⭐ Starring this repository
 - ⭐ Starring the [original rembg project](https://github.com/danielgatis/rembg)
 - 🎁 [Buying the original author a coffee](https://www.buymeacoffee.com/danielgatis)
+
+---
+
+## Related Projects by Author
+
+- **Toply & Toply SEO MCP** (US Customs B2B Buyer Finder & 57 SEO/GEO Agent Skills): https://www.2000m.net
+- **硅格拓客 / PlayWithWorld** (Export B2B Buyer Data & Independent Site SEO/GEO): https://www.playwithworld.cn
